@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - RMS</title>
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-badge">R</div><div>RMS <div class="muted" style="font-size:12px;font-weight:500">Admin</div></div></div>
+      <nav class="nav">
+        <a class="active" href="/admin/index.html">Dashboard</a>
+        <a href="/admin/menu.html">Menyu</a>
+        <a href="/admin/orders.html">Buyurtmalar</a>
+        <a href="/admin/employees.html">Xodimlar</a>
+        <a href="/admin/finance.html">Moliya</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><strong>Filial admin paneli</strong></div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span id="user-name" class="muted"></span>
+          <button id="logout-btn" class="btn secondary">Chiqish</button>
+        </div>
+      </div>
+      <div class="content">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">Faqat o'z filialingiz ko'rsatkichlari.</p>
+        <div class="grid grid-4">
+          <div class="card stat"><div class="stat-label">Bugungi buyurtmalar</div><div class="stat-value" id="stat-orders">-</div></div>
+          <div class="card stat"><div class="stat-label">Yangi buyurtmalar</div><div class="stat-value" id="stat-new">-</div></div>
+          <div class="card stat"><div class="stat-label">Bugungi tushum</div><div class="stat-value" id="stat-revenue">-</div></div>
+          <div class="card stat"><div class="stat-label">Menyu itemlar</div><div class="stat-value" id="stat-menu">-</div></div>
+        </div>
+        <div class="card" style="margin-top:16px;"><div class="card-body">
+          <div class="toolbar"><strong>Tezkor holat</strong><span class="muted">Branch scope RLS orqali himoyalanadi</span></div>
+          <div id="branch-info" class="muted">Yuklanmoqda...</div>
+        </div></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/dashboard.js"></script>
+  <script type="module">
+    import { initSecurityGuard } from '/assets/js/core/security-guard.js';
+    initSecurityGuard();
+  </script>
+</body>
+</html>

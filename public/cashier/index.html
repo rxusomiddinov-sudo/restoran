@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kassa - RMS</title>
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-badge">R</div><div>RMS <div class="muted" style="font-size:12px;font-weight:500">Kassa</div></div></div>
+      <nav class="nav">
+        <a class="active" href="/cashier/index.html">POS</a>
+        <a href="/cashier/history.html">Tarix</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><strong>Kassa / POS</strong></div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span id="user-name" class="muted"></span>
+          <button id="logout-btn" class="btn secondary">Chiqish</button>
+        </div>
+      </div>
+      <div class="content">
+        <h1 class="page-title">Buyurtmani yopish</h1>
+        <p class="page-sub">5 xonali kodni kiriting. To'lov DB transaction orqali yoziladi.</p>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-body">
+            <div class="field"><label>Buyurtma kodi (5 xonali)</label>
+              <input id="code-input" class="input" maxlength="5" placeholder="Masalan: 48321" />
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button id="find-btn" class="btn">Topish</button>
+              <button id="clear-btn" class="btn secondary">Tozalash</button>
+            </div>
+            <p id="pos-msg" class="muted" style="margin-top:12px;"></p>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <div class="toolbar"><strong>Buyurtma</strong><span id="order-status" class="badge">-</span></div>
+            <div id="order-meta" class="muted" style="margin-bottom:12px;">Kod kiritilmagan.</div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Taom</th><th>Soni</th><th>Summa</th></tr></thead>
+              <tbody id="items-body"><tr><td colspan="3" class="empty">Buyurtma topilmagan</td></tr></tbody>
+            </table></div>
+            <div style="display:flex; justify-content:space-between; margin-top:14px; font-weight:700;">
+              <span>Jami</span><span id="order-total">0 so'm</span>
+            </div>
+            <div class="field" style="margin-top:14px;"><label>To'lov usuli</label>
+              <select id="pay-method" class="input"><option value="cash">Naqd</option><option value="card">Karta</option><option value="other">Boshqa</option></select>
+            </div>
+            <button id="pay-btn" class="btn" disabled>To'lovni tasdiqlash</button>
+          </div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/cashier/pos.js"></script>
+</body>
+</html>

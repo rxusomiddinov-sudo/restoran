@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Superadmin - RMS</title>
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-badge">R</div><div>RMS <div class="muted" style="font-size:12px;font-weight:500">Superadmin</div></div></div>
+      <nav class="nav">
+        <a class="active" href="/superadmin/index.html">Dashboard</a>
+        <a href="/superadmin/branches.html">Filiallar</a>
+        <a href="/superadmin/users.html">Foydalanuvchilar</a>
+        <a href="/superadmin/employees.html">Xodim so'rovlari</a>
+        <a href="/superadmin/finance.html">Moliya</a>
+        <a href="/superadmin/audit.html">Audit log</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><strong>Superadmin panel</strong></div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span id="user-name" class="muted"></span>
+          <button id="logout-btn" class="btn secondary">Chiqish</button>
+        </div>
+      </div>
+      <div class="content">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">Barcha filiallar bo'yicha umumiy ko'rsatkichlar.</p>
+        <div class="grid grid-4">
+          <div class="card stat"><div class="stat-label">Filiallar</div><div class="stat-value" id="stat-branches">-</div></div>
+          <div class="card stat"><div class="stat-label">Bugungi buyurtmalar</div><div class="stat-value" id="stat-orders">-</div></div>
+          <div class="card stat"><div class="stat-label">Bugungi tushum</div><div class="stat-value" id="stat-revenue">-</div></div>
+          <div class="card stat"><div class="stat-label">Kutilayotgan so'rovlar</div><div class="stat-value" id="stat-requests">-</div></div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <div class="card-body">
+            <div class="toolbar"><strong>So'nggi buyurtmalar</strong><span class="muted">Realtime keyingi bosqichda ulanadi</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Kod</th><th>Filial</th><th>Status</th><th>Summa</th><th>Vaqt</th></tr></thead>
+              <tbody id="orders-body"><tr><td colspan="5" class="empty">Ma'lumotlar Supabase ulangandan keyin chiqadi.</td></tr></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/superadmin/dashboard.js"></script>
+</body>
+</html>

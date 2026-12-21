@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kirish - RMS</title>
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="card login-card">
+      <div class="card-body">
+        <div class="login-logo">RMS</div>
+        <p class="muted" style="margin-top:0">Restoran boshqaruv tizimiga kirish</p>
+        <form id="login-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" type="email" required placeholder="admin@example.com" />
+          </div>
+          <div class="field">
+            <label for="password">Parol</label>
+            <input class="input" id="password" type="password" required placeholder="••••••••" />
+          </div>
+          <button class="btn" id="login-btn" type="submit" style="width:100%">Kirish</button>
+        </form>
+        <p id="login-error" class="muted" style="color:var(--danger); margin-top:12px;"></p>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { signIn, getProfile } from '/assets/js/core/auth.js';
+    import { setLoading, qs } from '/assets/js/core/ui.js';
+
+    const form = qs('#login-form');
+    const err = qs('#login-error');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const btn = qs('#login-btn');
+      setLoading(btn, true);
+      try {
+        await signIn(qs('#email').value.trim(), qs('#password').value);
+        const profile = await getProfile();
+        const role = profile?.role;
+        const map = { superadmin: '/superadmin/index.html', admin: '/admin/index.html', cashier: '/cashier/index.html', kitchen: '/kitchen/index.html' };
+        window.location.href = map[role] || '/unauthorized.html';
+      } catch (error) {
+        err.textContent = error.message || 'Kirishda xatolik';
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+  </script>
+</body>
+</html>

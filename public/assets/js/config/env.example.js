@@ -1,0 +1,4 @@
+// Copy this file to env.js and fill values from Supabase Project Settings > API.
+// NEVER put service_role key here.
+export const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+export const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";

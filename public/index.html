@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restoran - Mazali taomlar</title>
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    .hero { padding: 28px 0 10px; }
+    .hero-wrap { display:grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: stretch; }
+    .hero-card { padding: 32px; background: linear-gradient(135deg, #0f766e, #134e4a); color:#fff; border:0; }
+    .hero-card .muted { color: rgba(255,255,255,.82); }
+    .hero h1 { margin: 10px 0 12px; font-size: 44px; line-height: 1.1; }
+    .hero .btn.secondary { border-color: rgba(255,255,255,.35); color:#fff; }
+    .feature { padding: 18px; }
+    .feature h3 { margin: 0 0 6px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .section-title { margin: 26px 0 12px; font-size: 24px; }
+    .dish { overflow:hidden; }
+    .dish img { width:100%; height:170px; object-fit:cover; background:#dbe4ee; display:block; }
+    .dish .card-body { padding: 14px; }
+    .dish h3 { margin:0 0 4px; font-size:18px; }
+    .dish p { margin:0 0 10px; color:var(--muted); font-size:14px; }
+    .top-nav { display:flex; justify-content:space-between; align-items:center; padding: 18px 0; }
+    .logo { font-weight:800; font-size:22px; display:flex; align-items:center; gap:10px; }
+    .logo-mark { width:38px; height:38px; border-radius:12px; background:var(--primary); color:#fff; display:grid; place-items:center; }
+    @media (max-width: 900px){ .hero-wrap{ grid-template-columns:1fr; } .hero h1{ font-size:36px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <div class="logo"><div class="logo-mark">R</div> My Restaurant</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn secondary" href="/menu.html?demo=1">Menyuni ko'rish</a>
+        <a class="btn" href="/login.html">Xodimlar kirishi</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-wrap">
+        <div class="card hero-card">
+          <span class="badge" style="background:rgba(255,255,255,.16); color:#fff;">Toshkent • Markaziy filial</span>
+          <h1>Issiq taomlar, tez servis, qulay buyurtma.</h1>
+          <p class="muted" style="font-size:17px; line-height:1.75; max-width:620px;">
+            Bizning restoranda milliy va zamonaviy taomlar bir joyda. Stolingizdagi QR kodni skanerlang,
+            menyuni ko'ring va buyurtmani bir necha soniyada yuboring.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
+            <a class="btn" href="/menu.html?demo=1" style="background:#fff; color:#134e4a;">Demo QR menyu</a>
+            <a class="btn secondary" href="tel:+998901112233">+998 90 111 22 33</a>
+          </div>
+        </div>
+        <div class="grid" style="gap:16px;">
+          <div class="card feature"><div class="card-body"><h3>QR Menyu</h3><p>Mijozlar menyuni telefonda ko'radi va buyurtma beradi.</p></div></div>
+          <div class="card feature"><div class="card-body"><h3>Tez tayyorlanadi</h3><p>Buyurtma oshxonaga darhol tushadi va status real vaqtda yangilanadi.</p></div></div>
+          <div class="card feature"><div class="card-body"><h3>Qulay to'lov</h3><p>Kassada 5 xonali kod orqali buyurtma topiladi va tez yopiladi.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Mashhur taomlar</h2>
+    <div class="grid grid-4">
+      <div class="card dish"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80&auto=format&fit=crop" alt="Osh"><div class="card-body"><h3>Osh</h3><p>An'anaviy o'zbek palovi</p><strong>35 000 so'm</strong></div></div>
+      <div class="card dish"><img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=800&q=80&auto=format&fit=crop" alt="Lag'mon"><div class="card-body"><h3>Lag'mon</h3><p>Qo'l tortilgan lag'mon</p><strong>32 000 so'm</strong></div></div>
+      <div class="card dish"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800&q=80&auto=format&fit=crop" alt="Shashlik"><div class="card-body"><h3>Shashlik</h3><p>Yumshoq mol go'shti</p><strong>28 000 so'm</strong></div></div>
+      <div class="card dish"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&q=80&auto=format&fit=crop" alt="Ichimlik"><div class="card-body"><h3>Ichimliklar</h3><p>Sovuq va issiq ichimliklar</p><strong>5 000 so'mdan</strong></div></div>
+    </div>
+
+    <div class="card" style="margin:24px 0 40px;"><div class="card-body" style="display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap;">
+      <div>
+        <h3 style="margin:0 0 6px;">Bizga tashrif buyuring</h3>
+        <p class="muted" style="margin:0;">Toshkent, Markaziy filial • Har kuni 10:00 - 23:00</p>
+      </div>
+      <a class="btn" href="/menu.html?demo=1">QR menyuni ochish</a>
+    </div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oshxona - RMS</title>
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    .kds-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+    .kds-card .card-body { display:flex; flex-direction:column; gap:10px; min-height: 220px; }
+    .kds-head { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .kds-code { font-size: 22px; font-weight: 800; }
+    .kds-items { margin:0; padding-left:18px; line-height:1.7; }
+    .kds-actions { margin-top:auto; display:flex; gap:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-badge">R</div><div>RMS <div class="muted" style="font-size:12px;font-weight:500">Oshxona</div></div></div>
+      <nav class="nav">
+        <a class="active" href="/kitchen/index.html">Buyurtmalar</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><strong>Kitchen Display</strong></div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span id="user-name" class="muted"></span>
+          <button id="logout-btn" class="btn secondary">Chiqish</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="toolbar">
+          <div><h1 class="page-title">Faol buyurtmalar</h1><p class="page-sub">Realtime yangilanish Supabase Realtime orqali.</p></div>
+          <button id="refresh-btn" class="btn secondary">Yangilash</button>
+        </div>
+        <div id="kds-grid" class="kds-grid">
+          <div class="card"><div class="card-body empty">Yuklanmoqda...</div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/kitchen/display.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿node_moladikuodules/
+.env
+.env.*
+!.env.example
+.vercel
+.DS_Store
+*.log
+supabase/.temp
+
+api.txt
+
+public/assets/js/config/env.js
