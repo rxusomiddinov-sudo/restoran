@@ -3,79 +3,177 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Restoran - Mazali taomlar</title>
+  <title>My Restaurant — Bosh sahifa</title>
+  <meta name="description" content="My Restaurant — mazali milliy va zamonaviy taomlar, shinam muhit va tez servis." />
   <link rel="stylesheet" href="/assets/css/base.css" />
-  <link rel="stylesheet" href="/assets/css/layout.css" />
   <link rel="stylesheet" href="/assets/css/components.css" />
-  <style>
-    .hero { padding: 28px 0 10px; }
-    .hero-wrap { display:grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: stretch; }
-    .hero-card { padding: 32px; background: linear-gradient(135deg, #0f766e, #134e4a); color:#fff; border:0; }
-    .hero-card .muted { color: rgba(255,255,255,.82); }
-    .hero h1 { margin: 10px 0 12px; font-size: 44px; line-height: 1.1; }
-    .hero .btn.secondary { border-color: rgba(255,255,255,.35); color:#fff; }
-    .feature { padding: 18px; }
-    .feature h3 { margin: 0 0 6px; font-size: 18px; }
-    .feature p { margin: 0; color: var(--muted); line-height: 1.6; }
-    .section-title { margin: 26px 0 12px; font-size: 24px; }
-    .dish { overflow:hidden; }
-    .dish img { width:100%; height:170px; object-fit:cover; background:#dbe4ee; display:block; }
-    .dish .card-body { padding: 14px; }
-    .dish h3 { margin:0 0 4px; font-size:18px; }
-    .dish p { margin:0 0 10px; color:var(--muted); font-size:14px; }
-    .top-nav { display:flex; justify-content:space-between; align-items:center; padding: 18px 0; }
-    .logo { font-weight:800; font-size:22px; display:flex; align-items:center; gap:10px; }
-    .logo-mark { width:38px; height:38px; border-radius:12px; background:var(--primary); color:#fff; display:grid; place-items:center; }
-    @media (max-width: 900px){ .hero-wrap{ grid-template-columns:1fr; } .hero h1{ font-size:36px; } }
-  </style>
+  <link rel="stylesheet" href="/assets/css/site.css" />
 </head>
 <body>
-  <div class="container">
-    <div class="top-nav">
-      <div class="logo"><div class="logo-mark">R</div> My Restaurant</div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <a class="btn secondary" href="/menu.html?demo=1">Menyuni ko'rish</a>
-        <a class="btn" href="/login.html">Xodimlar kirishi</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/index.html"><span class="brand-mark">M</span><span>My Restaurant</span></a>
+      <button class="btn secondary mobile-toggle" data-nav-toggle>Menu</button>
+      <nav class="site-nav" data-nav>
+        <a class="active" href="/index.html">Bosh sahifa</a>
+        <a href="/about.html">Biz haqimizda</a>
+        <a href="/menu-page.html">Menyu</a>
+        <a href="/contact.html">Aloqa</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn" href="/contact.html">Joy band qilish</a>
       </div>
     </div>
+  </header>
 
+  <main>
     <section class="hero">
-      <div class="hero-wrap">
-        <div class="card hero-card">
-          <span class="badge" style="background:rgba(255,255,255,.16); color:#fff;">Toshkent • Markaziy filial</span>
-          <h1>Issiq taomlar, tez servis, qulay buyurtma.</h1>
-          <p class="muted" style="font-size:17px; line-height:1.75; max-width:620px;">
-            Bizning restoranda milliy va zamonaviy taomlar bir joyda. Stolingizdagi QR kodni skanerlang,
-            menyuni ko'ring va buyurtmani bir necha soniyada yuboring.
-          </p>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
-            <a class="btn" href="/menu.html?demo=1" style="background:#fff; color:#134e4a;">Demo QR menyu</a>
-            <a class="btn secondary" href="tel:+998901112233">+998 90 111 22 33</a>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">❄ Qishki mavsumiy takliflar</span>
+          <h1>Issiq ta'm va shinam muhit bir joyda.</h1>
+          <p class="lead">My Restaurant — oilaviy tushlik, do'stlar bilan uchrashuv va maxsus kechalar uchun qulay maskan. Milliy taomlarimizni zamonaviy servis bilan taqdim etamiz.</p>
+          <div class="hero-actions">
+            <a class="btn" href="/menu-page.html">Menyuni ko'rish</a>
+            <a class="btn secondary" href="/about.html">Biz haqimizda</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>10:00–23:00</strong><span>Har kuni ochiq</span></div>
+            <div class="hero-stat"><strong>4.9/5</strong><span>Mijozlar bahosi</span></div>
+            <div class="hero-stat"><strong>15+ daqiqa</strong><span>O'rtacha tayyorlanish</span></div>
           </div>
         </div>
-        <div class="grid" style="gap:16px;">
-          <div class="card feature"><div class="card-body"><h3>QR Menyu</h3><p>Mijozlar menyuni telefonda ko'radi va buyurtma beradi.</p></div></div>
-          <div class="card feature"><div class="card-body"><h3>Tez tayyorlanadi</h3><p>Buyurtma oshxonaga darhol tushadi va status real vaqtda yangilanadi.</p></div></div>
-          <div class="card feature"><div class="card-body"><h3>Qulay to'lov</h3><p>Kassada 5 xonali kod orqali buyurtma topiladi va tez yopiladi.</p></div></div>
+        <div class="hero-media reveal">
+          <img class="main-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&q=80&auto=format&fit=crop" alt="Restoran ichki ko'rinishi">
+          <div class="floating-card left">
+            <strong>Kunlik biznes-lanch</strong>
+            <span>11:00 dan 15:00 gacha</span>
+          </div>
+          <div class="floating-card right">
+            <strong>Qishki issiq ichimliklar</strong>
+            <span>Yangi mavsumiy menyu</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <h2 class="section-title">Mashhur taomlar</h2>
-    <div class="grid grid-4">
-      <div class="card dish"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80&auto=format&fit=crop" alt="Osh"><div class="card-body"><h3>Osh</h3><p>An'anaviy o'zbek palovi</p><strong>35 000 so'm</strong></div></div>
-      <div class="card dish"><img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=800&q=80&auto=format&fit=crop" alt="Lag'mon"><div class="card-body"><h3>Lag'mon</h3><p>Qo'l tortilgan lag'mon</p><strong>32 000 so'm</strong></div></div>
-      <div class="card dish"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800&q=80&auto=format&fit=crop" alt="Shashlik"><div class="card-body"><h3>Shashlik</h3><p>Yumshoq mol go'shti</p><strong>28 000 so'm</strong></div></div>
-      <div class="card dish"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&q=80&auto=format&fit=crop" alt="Ichimlik"><div class="card-body"><h3>Ichimliklar</h3><p>Sovuq va issiq ichimliklar</p><strong>5 000 so'mdan</strong></div></div>
-    </div>
-
-    <div class="card" style="margin:24px 0 40px;"><div class="card-body" style="display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap;">
-      <div>
-        <h3 style="margin:0 0 6px;">Bizga tashrif buyuring</h3>
-        <p class="muted" style="margin:0;">Toshkent, Markaziy filial • Har kuni 10:00 - 23:00</p>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Nega biz</div>
+            <h2>Har bir tashrif yoqimli taassurot qoldiradi</h2>
+            <p>Taom sifati, toza muhit va e'tiborli xizmat — bizning asosiy ustuvorligimiz.</p>
+          </div>
+        </div>
+        <div class="cards-3">
+          <div class="card feature-card reveal">
+            <div class="icon-circle">🍲</div>
+            <h3>Yangi mahsulotlar</h3>
+            <p>Har kuni sifatli va yangi ingredientlardan tayyorlangan taomlar.</p>
+          </div>
+          <div class="card feature-card reveal">
+            <div class="icon-circle">✨</div>
+            <h3>Shinam atmosfera</h3>
+            <p>Oilaviy uchrashuvlar va do'stona suhbatlar uchun qulay interyer.</p>
+          </div>
+          <div class="card feature-card reveal">
+            <div class="icon-circle">⚡</div>
+            <h3>Tez va e'tiborli servis</h3>
+            <p>Buyurtmangizni tez tayyorlaymiz va har bir mehmonimizga e'tibor beramiz.</p>
+          </div>
+        </div>
       </div>
-      <a class="btn" href="/menu.html?demo=1">QR menyuni ochish</a>
-    </div></div>
-  </div>
+    </section>
+
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Menyu</div>
+            <h2>Mijozlarimiz sevgan taomlar</h2>
+            <p>Eng mashhur taomlarimizdan tanlang. To'liq ro'yxat menyu sahifasida.</p>
+          </div>
+          <a class="btn secondary" href="/menu-page.html">Barchasini ko'rish</a>
+        </div>
+        <div class="cards-4">
+          <article class="card dish-card reveal">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=900&q=80&auto=format&fit=crop" alt="Osh">
+            <div class="body"><h3>Palov</h3><p>An'anaviy o'zbek palovi, mayin go'sht va ziravorlar bilan.</p><div class="meta-row"><span class="price">35 000 so'm</span><span class="pill">Milliy</span></div></div>
+          </article>
+          <article class="card dish-card reveal">
+            <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=900&q=80&auto=format&fit=crop" alt="Lag'mon">
+            <div class="body"><h3>Lag'mon</h3><p>Qo'l tortilgan lag'mon va boy mazali sous.</p><div class="meta-row"><span class="price">32 000 so'm</span><span class="pill">Issiq</span></div></div>
+          </article>
+          <article class="card dish-card reveal">
+            <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=900&q=80&auto=format&fit=crop" alt="Shashlik">
+            <div class="body"><h3>Shashlik</h3><p>Ko'mirda pishirilgan shirali mol go'shti shashlik.</p><div class="meta-row"><span class="price">28 000 so'm</span><span class="pill">Grill</span></div></div>
+          </article>
+          <article class="card dish-card reveal">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80&auto=format&fit=crop" alt="Desert">
+            <div class="body"><h3>Desertlar</h3><p>Choyga mos shirinliklar va mavsumiy desertlar.</p><div class="meta-row"><span class="price">18 000 so'm</span><span class="pill">Shirin</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <img class="reveal" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80&auto=format&fit=crop" alt="Restoran taomlari">
+        <div class="reveal">
+          <div class="kicker">Bizning muhit</div>
+          <h2 style="margin:0 0 10px; font-size:38px; line-height:1.15;">Qishda yanada iliq va yoqimli</h2>
+          <p class="muted" style="line-height:1.8; margin:0;">Sovuq kunlarda issiq taomlar, chiroyli bezatilgan zal va mehmondo'st jamoamiz sizni kutadi. Bayramona kayfiyat va mazali taomlar uyg'unligi.</p>
+          <ul class="check-list">
+            <li><span class="dot">✓</span><span>Oilaviy va do'stona uchrashuvlar uchun qulay joylar</span></li>
+            <li><span class="dot">✓</span><span>Toza oshxona va sifat nazorati</span></li>
+            <li><span class="dot">✓</span><span>Oldindan joy band qilish imkoniyati</span></li>
+          </ul>
+          <div style="margin-top:20px;"><a class="btn" href="/contact.html">Aloqa sahifasiga o'tish</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="banner reveal">
+          <div>
+            <div class="kicker" style="color:#d7efff;">Bugun tashrif buyuring</div>
+            <h2>Yaxshi taom — yaxshi kayfiyat</h2>
+            <p>My Restaurant’da mazali taomlar va yoqimli xizmat sizni kutmoqda. Menyu bilan tanishing yoki biz bilan bog'laning.</p>
+          </div>
+          <a class="btn" href="/contact.html">Bog'lanish</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px;"><span class="brand-mark">M</span><span>My Restaurant</span></div>
+        <p>Milliy va zamonaviy taomlar, shinam muhit va samimiy xizmat. Har kuni siz uchun ochiqmiz.</p>
+      </div>
+      <div>
+        <h4>Sahifalar</h4>
+        <div class="footer-links">
+          <a href="/index.html">Bosh sahifa</a>
+          <a href="/about.html">Biz haqimizda</a>
+          <a href="/menu-page.html">Menyu</a>
+          <a href="/contact.html">Aloqa</a>
+        </div>
+      </div>
+      <div>
+        <h4>Aloqa</h4>
+        <p>Toshkent shahri, Markaziy ko'cha 1<br>+998 90 111 22 33<br>Har kuni: 10:00 — 23:00</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 My Restaurant. Barcha huquqlar himoyalangan.</span>
+      <span>Yoqimli ishtaha!</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/pages/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stollar va QR - Admin</title>
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    .qr-box { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+    .qr-img { width:160px; height:160px; border:1px solid var(--border); border-radius:12px; background:#fff; padding:8px; }
+    .qr-link { word-break: break-all; font-size: 13px; color: var(--muted); }
+    .table-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-badge">R</div><div>RMS <div class="muted" style="font-size:12px;font-weight:500">Admin</div></div></div>
+      <nav class="nav">
+        <a href="/admin/index.html">Dashboard</a>
+        <a class="active" href="/admin/tables.html">Stollar / QR</a>
+        <a href="/admin/menu.html">Menyu</a>
+        <a href="/admin/orders.html">Buyurtmalar</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><strong>Stollar va QR kodlar</strong></div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span id="user-name" class="muted"></span>
+          <button id="logout-btn" class="btn secondary">Chiqish</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="toolbar">
+          <div>
+            <h1 class="page-title">Stollar / QR</h1>
+            <p class="page-sub">Har bir stol uchun QR yarating. QR mijozni shu stol menyusiga olib boradi.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card"><div class="card-body">
+            <h3 style="margin-top:0;">Yangi stol qo'shish</h3>
+            <div class="field"><label>Stol raqami</label><input id="table-number" class="input" type="number" min="1" placeholder="1" /></div>
+            <div class="field"><label>Nomi (ixtiyoriy)</label><input id="table-name" class="input" placeholder="Masalan: Zal 1 / Stol 1" /></div>
+            <div class="field"><label>O'rinlar soni (ixtiyoriy)</label><input id="table-seats" class="input" type="number" min="1" placeholder="4" /></div>
+            <button id="create-table-btn" class="btn">Stol qo'shish</button>
+            <p id="table-msg" class="muted" style="margin-top:10px;"></p>
+          </div></div>
+
+          <div class="card"><div class="card-body">
+            <h3 style="margin-top:0;">Tanlangan QR</h3>
+            <div id="qr-preview" class="muted">Stol yonidagi "QR ko'rsatish" tugmasini bosing.</div>
+          </div></div>
+        </div>
+
+        <div class="card" style="margin-top:16px;"><div class="card-body">
+          <div class="toolbar"><strong>Stollar ro'yxati</strong><span id="branch-label" class="muted"></span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>Nomi</th><th>O'rin</th><th>QR holati</th><th>Amal</th></tr></thead>
+            <tbody id="tables-body"><tr><td colspan="5" class="empty">Yuklanmoqda...</td></tr></tbody>
+          </table></div>
+        </div></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/tables.js"></script>
+  <script type="module">
+    import { initSecurityGuard } from '/assets/js/core/security-guard.js';
+    initSecurityGuard();
+  </script>
+</body>
+</html>

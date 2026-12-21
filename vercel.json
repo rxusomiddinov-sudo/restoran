@@ -7,6 +7,9 @@
     { "source": "/cashier", "destination": "/cashier/index.html" },
     { "source": "/kitchen", "destination": "/kitchen/index.html" },
     { "source": "/login", "destination": "/login.html" },
-    { "source": "/menu", "destination": "/menu.html" }
+    { "source": "/menu", "destination": "/menu.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/menu-page", "destination": "/menu-page.html" }
   ]
 }

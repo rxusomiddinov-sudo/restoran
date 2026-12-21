@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aloqa — My Restaurant</title>
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/index.html"><span class="brand-mark">M</span><span>My Restaurant</span></a>
+      <button class="btn secondary mobile-toggle" data-nav-toggle>Menu</button>
+      <nav class="site-nav" data-nav>
+        <a href="/index.html">Bosh sahifa</a>
+        <a href="/about.html">Biz haqimizda</a>
+        <a href="/menu-page.html">Menyu</a>
+        <a class="active" href="/contact.html">Aloqa</a>
+      </nav>
+      <div class="nav-actions"><a class="btn" href="tel:+998901112233">Qo'ng'iroq qilish</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="panel reveal">
+          <span class="winter-badge">❄ Qishda issiq joy va mazali taom</span>
+          <h1>Aloqa va manzil</h1>
+          <p>Joy band qilish, savol berish yoki taklif yuborish uchun biz bilan bog'laning. Sizni restoranimizda kutib qolamiz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="card reveal"><div class="card-body" style="padding:24px;">
+          <div class="kicker">Bog'lanish</div>
+          <h2 style="margin:0 0 8px; font-size:34px;">Biz bilan aloqa</h2>
+          <p class="muted" style="margin:0 0 8px; line-height:1.7;">Quyidagi ma'lumotlar orqali murojaat qilishingiz mumkin.</p>
+
+          <div class="info-item">
+            <div class="icon-circle" style="margin:0; width:44px; height:44px;">📍</div>
+            <div><strong>Manzil</strong><p>Toshkent shahri, Markaziy ko'cha 1-uy</p></div>
+          </div>
+          <div class="info-item">
+            <div class="icon-circle" style="margin:0; width:44px; height:44px;">📞</div>
+            <div><strong>Telefon</strong><p><a href="tel:+998901112233">+998 90 111 22 33</a></p></div>
+          </div>
+          <div class="info-item">
+            <div class="icon-circle" style="margin:0; width:44px; height:44px;">🕒</div>
+            <div><strong>Ish vaqti</strong><p>Dushanba - Yakshanba: 10:00 — 23:00</p></div>
+          </div>
+          <div class="info-item">
+            <div class="icon-circle" style="margin:0; width:44px; height:44px;">✉️</div>
+            <div><strong>Email</strong><p>info@myrestaurant.uz</p></div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="tel:+998901112233">Qo'ng'iroq qilish</a>
+            <a class="btn secondary" href="https://maps.google.com/?q=Tashkent" target="_blank" rel="noopener">Xaritada ochish</a>
+          </div>
+        </div></div>
+
+        <div class="card map-card reveal"><div class="card-body" style="padding:14px; height:100%;">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1400&q=80&auto=format&fit=crop" alt="Shahar xaritasi ko'rinishi">
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="card reveal"><div class="card-body" style="padding:24px;">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <div class="kicker">Xabar yuborish</div>
+              <h2 style="font-size:30px;">Tezkor murojaat</h2>
+              <p>Bu forma hozircha demo ko'rinishda (front-end). So'rov yuborish uchun qo'ng'iroq qiling.</p>
+            </div>
+          </div>
+          <form onsubmit="event.preventDefault(); alert('Rahmat! Murojaatingiz qabul qilindi (demo).');">
+            <div class="grid grid-2">
+              <div class="field"><label>Ism</label><input class="input" placeholder="Ismingiz" required></div>
+              <div class="field"><label>Telefon</label><input class="input" placeholder="+998 ..." required></div>
+            </div>
+            <div class="field"><label>Xabar</label><textarea class="input" rows="4" placeholder="Xabaringiz..."></textarea></div>
+            <button class="btn" type="submit">Yuborish</button>
+          </form>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><div class="brand" style="margin-bottom:10px;"><span class="brand-mark">M</span><span>My Restaurant</span></div><p>Sizni har kuni samimiy tabassum bilan kutamiz.</p></div>
+      <div><h4>Sahifalar</h4><div class="footer-links"><a href="/index.html">Bosh sahifa</a><a href="/about.html">Biz haqimizda</a><a href="/menu-page.html">Menyu</a><a href="/contact.html">Aloqa</a></div></div>
+      <div><h4>Manzil</h4><p>Toshkent shahri, Markaziy ko'cha 1<br>+998 90 111 22 33</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 My Restaurant.</span><span>10:00 — 23:00</span></div>
+  </footer>
+  <script type="module" src="/assets/js/pages/site.js"></script>
+</body>
+</html>
