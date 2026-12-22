@@ -1,8 +1,10 @@
 -- 002_create_users.sql
 -- Run in Supabase SQL Editor AFTER migrations (001-003) and 001_seed.sql.
--- This creates Auth users + public.profiles for testing.
--- Requires pgcrypto (enabled in 001_schema.sql).
+-- Creates Auth users + public.profiles for testing.
+-- NOTE: Direct inserts into auth.* can vary by Supabase version.
+-- If this fails, use OPTION B below (create users in Dashboard, then link profiles).
 
+-- OPTION A: create auth users + profiles automatically
 do $$
 declare
   v_org_id uuid := '00000000-0000-0000-0000-000000000001';
@@ -16,7 +18,10 @@ declare
 begin
   select id into v_instance_id from auth.instances limit 1;
   if v_instance_id is null then
-    raise exception 'auth.instances not found. Check Supabase Auth is initialized.';
+    select instance_id into v_instance_id from auth.users limit 1;
+  end if;
+  if v_instance_id is null then
+    v_instance_id := '00000000-0000-0000-0000-000000000000'::uuid;
   end if;
 
   select id into v_super_role from public.roles where name = 'superadmin';
@@ -89,3 +94,51 @@ join auth.users u on u.id = p.id
 join public.roles r on r.id = p.role_id
 where u.email in ('superadmin@restoran.local','admin@restoran.local','cashier@restoran.local','kitchen@restoran.local')
 order by r.name;
+
+-- OPTION B (recommended if Option A errors):
+-- 1) Supabase Dashboard > Authentication > Users > Add user (auto-confirm ON)
+--    - superadmin@restoran.local  / Super123!
+--    - admin@restoran.local       / Admin123!
+--    - cashier@restoran.local     / Cashier123!
+--    - kitchen@restoran.local     / Kitchen123!
+-- 2) Run this block to link profiles/roles:
+
+insert into public.organizations(id, name)
+values ('00000000-0000-0000-0000-000000000001', 'My Restaurant')
+on conflict (id) do nothing;
+
+insert into public.branches(id, organization_id, name, address, phone)
+values ('00000000-0000-0000-0000-000000000101', '00000000-0000-0000-0000-000000000001', 'Markaziy filial', 'Toshkent', '+998901112233')
+on conflict (id) do nothing;
+
+with users_map as (
+  select id, email from auth.users
+  where email in ('superadmin@restoran.local','admin@restoran.local','cashier@restoran.local','kitchen@restoran.local')
+)
+insert into public.profiles (id, organization_id, branch_id, role_id, full_name, is_active)
+select
+  um.id,
+  '00000000-0000-0000-0000-000000000001'::uuid,
+  case when um.email = 'superadmin@restoran.local' then null else '00000000-0000-0000-0000-000000000101'::uuid end,
+  r.id,
+  case um.email
+    when 'superadmin@restoran.local' then 'Super Admin'
+    when 'admin@restoran.local' then 'Filial Admin'
+    when 'cashier@restoran.local' then 'Kassir'
+    when 'kitchen@restoran.local' then 'Oshpaz'
+  end,
+  true
+from users_map um
+join public.roles r on r.name = case um.email
+  when 'superadmin@restoran.local' then 'superadmin'
+  when 'admin@restoran.local' then 'admin'
+  when 'cashier@restoran.local' then 'cashier'
+  when 'kitchen@restoran.local' then 'kitchen'
+end
+on conflict (id) do update set
+  organization_id = excluded.organization_id,
+  branch_id = excluded.branch_id,
+  role_id = excluded.role_id,
+  full_name = excluded.full_name,
+  is_active = true,
+  updated_at = now();
